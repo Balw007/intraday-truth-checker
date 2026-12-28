@@ -5,15 +5,29 @@
   </picture>
 </p>
 
-<p align="center"><b>Is the profit real, or just luck?</b><br>
-A paper-trading bot and an honest strategy tester for shares on the National Stock Exchange of India (NSE).</p>
+# Intraday Truth Checker: stock market simulator and paper-trading bot for India (NSE)
 
-<p align="center"><a href="https://Balw007.github.io/intraday-truth-checker/demo/"><b>Try the demo</b></a> (no installation, invented prices)</p>
+Simulates day trading in Nifty 50 shares with pretend money, live or on past days, and backtests algorithmic trading strategies in Python. After taxes, fees and slippage it answers one question:
+**is the profit real, or just luck?**
 
-![The bot following a day, with its buys and sells on the chart](docs/pictures/live.png)
+**[Open the simulator in your browser](https://balw007.github.io/intraday-truth-checker/demo/)** (no installation, invented prices)
+
+![The simulator following a day, with its buys and sells on the chart](docs/pictures/live.png)
 
 Most backtests look profitable because they forget the costs and show only the best try. This program does the opposite. It charges every trade what it would really have cost, remembers every idea
 that was ever tried, and asks whether the best one is more than luck.
+
+## Four ways to simulate
+
+| Simulator | Prices | Time |
+|---|---|---|
+| **Live day** | Real ones, bar by bar during the session | The whole session |
+| **Replay** | Real ones of the last session | About six minutes |
+| **Practice day** | Invented, for evenings and weekends | A few minutes |
+| **Years of past days** | Real ones, downloaded for your own use | One or two minutes a strategy |
+
+You choose the strategies, the simulator trades them; there is no button to buy or sell by hand. Every strategy gets an account of its own with Rs 5,00,000 of pretend money, the real taxes and
+fees, estimated slippage, and limits on what it may risk. Live, in a replay and on a practice day you see each buy and sell on the price chart.
 
 ## What came out
 
@@ -92,6 +106,7 @@ python3.13 -m venv .venv
 
 * Only 20 of the 60 shares that were in the Nifty 50 during these years are covered, and the missing ones are partly losers. So the results look better than they are.
 * Slippage is estimated from prices. It has not been compared with real orders.
+* The live day is new. It has been tried with a replay and with invented days, not yet through a whole real session.
 * This is a research tool, not advice. Nothing here is worth trading.
 
 Made by Balwinder Singh Labana. Code: [MIT licence](LICENSE). Typeface: Anek Latin, SIL Open Font Licence.
