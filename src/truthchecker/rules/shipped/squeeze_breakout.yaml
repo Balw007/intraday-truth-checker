@@ -1,0 +1,28 @@
+schema: 1
+id: squeeze_breakout
+version: 1
+title: Breakout from a quiet spell
+family: squeeze_breakout
+kind: volatility breakout
+about: >
+  The last bars were much quieter than is usual for the stock, then the price leaves their range: follow it. The stop lies at the
+  other end of the quiet range.
+params:
+  bars: {value: 12, min: 6, max: 30, try: [9, 12, 18], about: "length of the quiet spell in bars"}
+  quiet: {value: 0.25, min: 0.05, max: 1, try: [0.2, 0.3], about: "height of the spell compared with a usual day's range"}
+  reward: {value: 2, min: 0.5, max: 10, try: [1.5, 3], about: "target as a multiple of the height"}
+let:
+  top: prev(highest(high, bars), 1)
+  bottom: prev(lowest(low, bars), 1)
+  height: top - bottom
+  calm: height / close * 100 < quiet * usual_range(20)
+entry:
+  from: "10:15"
+  until: "14:15"
+  long: calm and close > top
+  short: calm and close < bottom
+  rank: usual_range(20) - height / close * 100
+exit:
+  long: {stop: bottom}
+  short: {stop: top}
+  target_distance: reward * height

@@ -1,0 +1,21 @@
+# Which days may be used for what. Fixed before any rule was run through the new engine. Changing a date is a decision that
+# needs its own commit and makes every earlier verdict "check again".
+schema: 1
+fixed_on: 2026-12-27
+development: [2022-01-03, 2025-12-31]
+warm_up_sessions: 20          # the first sessions only feed the measurements; nothing is traded on them
+holdout: [2026-01-01, 2026-12-24]
+forward_from: 2026-12-28
+
+# The account every rule is tested with. It starts each morning with the same money.
+account:
+  capital: 500000             # rupees
+  per_stock_pct: 10           # most in one stock
+  per_industry_pct: 40        # most in one industry
+  per_side_pct: 100           # most on one side, long or short
+  max_positions: 10
+  max_trades_per_day: 40
+  daily_loss_pct: 2           # reaching this loss closes everything for the day
+  service_orders: 5           # when money is short, equal signals are served in this many fixed random orders
+square_off: "15:00"
+seed: 20261227

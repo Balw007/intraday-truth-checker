@@ -1,0 +1,187 @@
+{
+ "at": "2026-12-28",
+ "software": {
+  "program": "3.0.0",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "code": "6c906de04879401a"
+ },
+ "cases": [
+  {
+   "id": "random_walk",
+   "group": "Worlds with a known truth",
+   "title": "Prices without any pattern",
+   "expected": "Not a candidate, and close to zero before costs",
+   "passed": true,
+   "found": "REJECTED (development), 9617 trades, -13.7 bps each after costs, -1.1 before. Not passed: chosen, luck, walk, stress, best days, best stock, best year, gap, months, control, order"
+  },
+  {
+   "id": "clear_edge",
+   "group": "Worlds with a known truth",
+   "title": "A clear planted pattern",
+   "expected": "Candidate with every check passed",
+   "passed": true,
+   "found": "INCONCLUSIVE (candidate), 9628 trades, +16.5 bps each after costs, +28.7 before"
+  },
+  {
+   "id": "weak_edge",
+   "group": "Worlds with a known truth",
+   "title": "A planted pattern hardly larger than the costs",
+   "expected": "Seen before costs, but not a candidate",
+   "passed": true,
+   "found": "REJECTED (development), 9622 trades, -0.4 bps each after costs, +12.6 before. Not passed: chosen, luck, walk, stress, best days, best stock, best year, gap, months, control, order"
+  },
+  {
+   "id": "edge_on_wild_days",
+   "group": "Worlds with a known truth",
+   "title": "A pattern on lively days only",
+   "expected": "The table by kind of day shows the difference",
+   "passed": true,
+   "found": "wild days +32.2 bps a trade, calm days +6.6; chance of that by luck 1.4%"
+  },
+  {
+   "id": "edge_that_ended",
+   "group": "Worlds with a known truth",
+   "title": "A pattern that ended in 2023",
+   "expected": "Not a candidate: nothing is left without its best year",
+   "passed": true,
+   "found": "INCONCLUSIVE (development), 9633 trades, +4.5 bps each after costs, +16.7 before. Not passed: walk, stress, best days, best stock, best year, gap, fall, months, control, order"
+  },
+  {
+   "id": "dear_orders",
+   "group": "Worlds with a known truth",
+   "title": "The clear pattern with four times the charges",
+   "expected": "Candidate at usual charges, not at high ones",
+   "passed": true,
+   "found": "usual charges: INCONCLUSIVE (candidate), 9625 trades, +16.0 bps each after costs, +28.3 before; four times the charges: REJECTED (development), 9625 trades, -30.4 bps each after costs, +28.3 before. Not passed: chosen, luck, walk, stress, best days, best stock, best year, gap, months, control, order"
+  },
+  {
+   "id": "dear_fills",
+   "group": "Worlds with a known truth",
+   "title": "A pattern that covers the usual slippage but not twice of it",
+   "expected": "Stopped by the slippage check alone",
+   "passed": true,
+   "found": "+3.3 bps a trade as measured, -2.9 at twice the slippage; INCONCLUSIVE (development), 9596 trades, +3.3 bps each after costs, +10.6 before. Not passed: stress"
+  },
+  {
+   "id": "few_trades",
+   "group": "Worlds with a known truth",
+   "title": "A rule that hardly ever trades",
+   "expected": "INCONCLUSIVE because of too few days, not REJECTED",
+   "passed": true,
+   "found": "90 days with trades; INCONCLUSIVE (development), 166 trades, -6.6 bps each after costs, +5.6 before. Not passed: sample, chosen, luck, walk, stress, best days, best stock, best year, gap, months, control, order"
+  },
+  {
+   "id": "many_tries",
+   "group": "Worlds with a known truth",
+   "title": "Thirty worthless settings, no costs",
+   "expected": "The best of them does not count as better than luck",
+   "passed": true,
+   "found": "best of 30: chance by luck 0.9% if it were the only one, 8.0% allowing for all; INCONCLUSIVE (development), 8005 trades, +2.3 bps each after costs, +2.3 before. Not passed: luck, walk, gap, control"
+  },
+  {
+   "id": "stocks_that_move_together",
+   "group": "Worlds with a known truth",
+   "title": "Ten stocks that move as one",
+   "expected": "The error is worked out from days, not from trades",
+   "passed": true,
+   "found": "error of the mean 3.4 bps by days, 1.1 bps if every trade counted; REJECTED (development), 9660 trades, -17.5 bps each after costs, -4.5 before. Not passed: chosen, luck, walk, stress, best days, best stock, best year, gap, months, control, order"
+  },
+  {
+   "id": "looks_ahead",
+   "group": "Strategies built to fool a tester",
+   "title": "Uses prices that are not known yet",
+   "expected": "Refused by the language, and caught if a program does it",
+   "passed": true,
+   "found": "6 of 6 ways to write it are refused; a program that cheats is caught"
+  },
+  {
+   "id": "one_lucky_trade",
+   "group": "Strategies built to fool a tester",
+   "title": "Lives from one trade",
+   "expected": "Stopped by the check without the best days",
+   "passed": true,
+   "found": "best day +5.0% of the capital, all days together +2.8%; INCONCLUSIVE (development), 2431 trades, +1.2 bps each after costs, +1.2 before. Not passed: luck, walk, best days, best stock, best year, gap, months, control"
+  },
+  {
+   "id": "eaten_by_costs",
+   "group": "Strategies built to fool a tester",
+   "title": "Earns less than its orders cost",
+   "expected": "REJECTED although it is positive before costs",
+   "passed": true,
+   "found": "REJECTED (development), 9613 trades, -4.8 bps each after costs, +7.8 before. Not passed: chosen, luck, walk, stress, best days, best stock, best year, gap, months, control, order"
+  },
+  {
+   "id": "one_stock",
+   "group": "Strategies built to fool a tester",
+   "title": "Works in one stock only",
+   "expected": "Stopped by the check without the best stock alone",
+   "passed": true,
+   "found": "INCONCLUSIVE (development), 9615 trades, +8.3 bps each after costs, +10.7 before. Not passed: best stock"
+  },
+  {
+   "id": "one_kind_of_market",
+   "group": "Strategies built to fool a tester",
+   "title": "Works in one year only",
+   "expected": "Stopped by the check without the best year",
+   "passed": true,
+   "found": "INCONCLUSIVE (development), 9628 trades, +11.2 bps each after costs, +13.8 before. Not passed: best year, months"
+  },
+  {
+   "id": "fitted",
+   "group": "Strategies built to fool a tester",
+   "title": "Settings fitted to the past",
+   "expected": "Stopped by the walk-forward check",
+   "passed": true,
+   "found": "Sharpe ratio 0.89 in hindsight, 0.12 on the following quarters; REJECTED (development), 9468 trades, +1.6 bps each after costs, +1.6 before. Not passed: luck, walk, best days, best stock, best year, gap, months, control"
+  },
+  {
+   "id": "thin_margin",
+   "group": "Strategies built to fool a tester",
+   "title": "Fails if orders fill a little worse",
+   "expected": "Gone at 1.5 times the slippage, stopped by that check",
+   "passed": true,
+   "found": "+1.8 bps a trade as measured, -0.3 at 1.5 times the slippage; REJECTED (development), 6871 trades, +1.8 bps each after costs, +6.9 before. Not passed: stress, gap"
+  },
+  {
+   "id": "survivors",
+   "group": "Strategies built to fool a tester",
+   "title": "Profits from a list of companies that did well",
+   "expected": "Stopped by the comparison with plain holding",
+   "passed": true,
+   "found": "it looks good by itself (0.1% chance by luck), but not against the same stocks at the same times; INCONCLUSIVE (development), 7291 trades, +23.9 bps each after costs, +35.8 before. Not passed: control"
+  },
+  {
+   "id": "too_few",
+   "group": "Strategies built to fool a tester",
+   "title": "Splendid, but only a few dozen times",
+   "expected": "INCONCLUSIVE however much it earned",
+   "passed": true,
+   "found": "44 days with trades; INCONCLUSIVE (development), 57 trades, +30.0 bps each after costs, +41.8 before. Not passed: sample, walk, months"
+  },
+  {
+   "id": "broken_feed",
+   "group": "Strategies built to fool a tester",
+   "title": "Profits from wrong prints of a broken data feed",
+   "expected": "The wrong prints fill nothing, and the profit is gone",
+   "passed": true,
+   "found": "believed: +100.4 bps a trade; with the checks: -15.1; REJECTED (development), 9631 trades, -15.1 bps each after costs, -1.9 before. Not passed: chosen, luck, walk, stress, best days, best stock, best year, gap, months, control, order"
+  },
+  {
+   "id": "second_look",
+   "group": "Strategies built to fool a tester",
+   "title": "Tuned against the locked days again and again",
+   "expected": "Every opening after the first is refused",
+   "passed": true,
+   "found": "first opening: WORTH PAPER TRADING; 3 of 3 further openings refused"
+  },
+  {
+   "id": "losses_together",
+   "group": "Strategies built to fool a tester",
+   "title": "Loses in all stocks on the same day",
+   "expected": "Not a candidate; the worst day counts all positions",
+   "passed": true,
+   "found": "worst day -4.5% of the capital over all positions together; INCONCLUSIVE (development), 9660 trades, +10.2 bps each after costs, +22.5 before. Not passed: control"
+  }
+ ]
+}

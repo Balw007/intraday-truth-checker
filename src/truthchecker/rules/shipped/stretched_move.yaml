@@ -1,0 +1,24 @@
+schema: 1
+id: stretched_move
+version: 1
+title: Stretched move
+family: stretched_move
+kind: mean reversion
+about: >
+  At a quarter past eleven, trade against a stock that has moved more than 1.5% since the open. The stop lies half of that move
+  further on. One of the seven rules of the first bot.
+params:
+  reward: {value: 1, min: 0.25, max: 10, about: "target as a multiple of the distance to the stop"}
+  least: {value: 1.5, min: 0.5, max: 5, about: "smallest move since the open, in percent"}
+let:
+  move: (close - day_open) / day_open * 100
+  usable: abs(move) >= least and abs(move) <= 6
+  risk: abs(close - day_open) / 2
+entry:
+  from: "11:15"
+  until: "11:15"
+  long: usable and move < 0
+  short: usable and move > 0
+exit:
+  stop_distance: risk
+  target_distance: reward * risk

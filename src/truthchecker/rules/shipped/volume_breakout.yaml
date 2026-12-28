@@ -1,0 +1,25 @@
+schema: 1
+id: volume_breakout
+version: 1
+title: New high or low with heavy trading
+family: volume_breakout
+kind: volume confirmation
+about: >
+  The price closes beyond the day's earlier high or low in a bar with far more trading than is usual at this time of day, and the
+  market agrees: follow it. The stop lies at a distance of the stock's recent bar ranges.
+params:
+  heavy: {value: 3, min: 1, max: 20, try: [2, 3, 5], about: "trading compared with the usual amount at this time"}
+  risk: {value: 2, min: 0.5, max: 6, try: [1.5, 2.5], about: "distance of the stop in average bar ranges"}
+  reward: {value: 2, min: 0.5, max: 10, try: [1.5, 3], about: "target as a multiple of the distance to the stop"}
+let:
+  busy: turnover > heavy * usual_turnover(20)
+  distance: risk * true_range(20)
+entry:
+  from: "09:45"
+  until: "14:15"
+  long: busy and close > prev(day_high, 1) and market_move > 0
+  short: busy and close < prev(day_low, 1) and market_move < 0
+  rank: turnover / usual_turnover(20)
+exit:
+  stop_distance: distance
+  target_distance: reward * distance

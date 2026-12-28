@@ -1,0 +1,25 @@
+schema: 1
+id: morning_momentum
+version: 1
+title: Morning momentum
+family: morning_momentum
+kind: momentum
+about: >
+  One hour into the day, follow a stock that has clearly moved since the open. The stop lies half the way back,
+  the target at a multiple of that distance. One of the seven rules of the first bot.
+params:
+  reward: {value: 1, min: 0.25, max: 10, try: [1, 2], about: "target as a multiple of the distance to the stop"}
+  least: {value: 0.4, min: 0.05, max: 5, about: "smallest move since the open, in percent"}
+let:
+  move: (close - day_open) / day_open * 100
+  far: 3
+  usable: abs(move) >= least and abs(move) <= far
+  risk: abs(close - day_open) / 2
+entry:
+  from: "10:15"
+  until: "10:15"
+  long: usable and move > 0
+  short: usable and move < 0
+exit:
+  stop_distance: risk
+  target_distance: reward * risk

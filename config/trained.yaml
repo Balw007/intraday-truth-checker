@@ -1,0 +1,32 @@
+# The model trained on prices alone: every share, twice a day, long or short until 15:00, if it expects a profit after costs.
+# Judged by the same checks as any rule. Fixed on 28 December 2026, before the first run, with these four settings and no others.
+version: 1
+fixed_on: 2026-12-28
+first_test: 2023-01-01        # before that it only learns
+skip_days: 5                  # sessions between learning and trading
+least_signals: 2000           # with fewer it does not trade
+models: [line, trees]         # a straight line (ridge regression), and small decision trees (gradient boosting)
+margins_bps: [0, 10]          # a trade is made if the model expects more than this after costs
+line: {strength: 100.0}       # ridge penalty on standardised facts
+trees: {rounds: 80, leaves: 8, learning_rate: 0.05, least_in_leaf: 300}
+
+# What the model knows about a share at the moment of the decision. Expressions of the strategy language, so none of them can see the future.
+# Those under `with_side` are turned round for short trades: plus always means "in the direction of the trade".
+facts:
+  minute: minute
+  usual_day_range: usual_range(20)
+  bar_against_usual: true_range(1) / true_range(20)
+  trading_against_usual: turnover / usual_turnover(20)
+  day_trading_against_usual: day_turnover / usual_day_turnover(20)
+with_side:
+  since_open: (close / day_open - 1) * 100
+  jump_at_open: (day_open / before - 1) * 100
+  from_average_price: (close / vwap - 1) * 100
+  place_in_day: (close - day_low) / max(day_high - day_low, 0.01) - 0.5
+  last_half_hour: (close / prev(close, 6) - 1) * 100
+  strength: rsi(14) - 50
+  market: market_move
+  others_rising: market_up - 50
+  industry: industry_move
+  month: (before / day_average(20) - 1) * 100
+  week: (before / day_average(5) - 1) * 100

@@ -1,0 +1,17 @@
+{
+ "at": "2026-12-28",
+ "machine": "shared Linux server, 2 processors",
+ "seconds": {
+  "load and check a dataset": 0.141,
+  "costs of every bar": 0.207,
+  "signals of all nine strategies": 1.665,
+  "trade one setting, five orders of service": 4.785,
+  "page of one test": 0.206,
+  "saved report": 0.213,
+  "whole test, opening breakout (2 settings)": 34,
+  "whole test, quiet breakout (12 settings)": 90,
+  "self-check, 22 cases": 381,
+  "shares": 20,
+  "sessions": 986
+ }
+}

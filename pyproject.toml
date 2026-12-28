@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "truthchecker"
+version = "3.0.0"
+description = "Tests intraday trading rules for Indian shares against real costs, luck and days they have not seen. Pretend money only."
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "pyyaml>=6.0",
+    "pyarrow>=15",
+    "requests>=2.31",
+    "scikit-learn>=1.4",
+    "threadpoolctl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.5", "mypy>=1.10", "pandas>=2.2", "backtesting>=0.6", "types-PyYAML", "types-requests"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+truthchecker = ["rules/shipped/*.yaml", "app/web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["slow: statistical self-validation tests that take tens of seconds"]
+
+[tool.mypy]
+strict = true
+python_version = "3.13"
+mypy_path = "src"
+packages = ["truthchecker"]
+
+[[tool.mypy.overrides]]
+module = ["pyarrow.*", "scipy.*", "sklearn.*", "threadpoolctl.*", "requests.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 130
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4", "RUF", "S"]
+ignore = ["RUF001", "RUF002", "RUF003", "S101"]
+
+[tool.ruff.lint.pycodestyle]
+max-line-length = 160  # the formatter wraps at 130; only long messages may go further
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "E501"]

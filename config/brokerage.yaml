@@ -1,0 +1,12 @@
+# What brokers charge for an intraday order in shares: the lower of `flat` rupees and `pct` of the order's value, at least `min`.
+# Read on the brokers' own pages on 27 December 2026. Plans change: compare with your own contract note.
+# The program uses the plan of the broker you name in my_settings.yaml. As long as you have not named one, the cheapest plan is
+# used, so that no rule is rejected only because of the broker, and no rule can earn the top verdict.
+schema: 1
+plans:
+  zerodha:   {title: Zerodha, flat: "20", pct: "0.0003", min: "0", read_on: 2026-12-27, source: "https://zerodha.com/charges/"}
+  dhan:      {title: Dhan, flat: "20", pct: "0.0003", min: "0", read_on: 2026-12-27, source: "https://dhan.co/pricing"}
+  upstox:    {title: Upstox, flat: "20", pct: "0.001", min: "0", read_on: 2026-12-27, source: "https://upstox.com/brokerage-charges/"}
+  angelone:  {title: Angel One, flat: "20", pct: "0.001", min: "5", read_on: 2026-12-27, source: "https://www.angelone.in/exchange-transaction-charges"}
+  kotakneo:  {title: "Kotak Neo, Trade Free plan after 30 days", flat: "10", pct: "0.0005", min: "0", read_on: 2026-12-27, source: "https://www.kotakneo.com/pricing/trade-free-plan/"}
+  groww:     {title: Groww, flat: "20", pct: "0.001", min: "5", read_on: 2026-12-27, source: "https://groww.in/pricing"}

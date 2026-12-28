@@ -1,0 +1,20 @@
+# Smallest price step of shares on NSE. `above` is the price above which a step applies.
+# The exchange sets the step of a share once a month, by the closing price on the last trading day of the month before.
+schema: 1
+checked_on: 2026-12-27
+tables:
+  - from: 2022-01-01
+    status: VERIFIED
+    source: "https://nsearchives.nseindia.com/content/circulars/CMTR67133.pdf"
+    note: "0.05 before the change of 10 June 2024, as stated for 250 rupees and above; below 250 see the next source."
+    bands: [{above: 0, tick: 0.05}]
+  - from: 2024-06-10
+    status: SECONDARY
+    source: "https://zerodha.com/marketintel/bulletin/380460/change-in-tick-size-of-nse-stocks-and-fo-contracts-trading-below-250"
+    note: "NSE/CMTR/62174 of 24 May 2024: 0.01 below 250 rupees."
+    bands: [{above: 0, tick: 0.01}, {above: 249.995, tick: 0.05}]
+  - from: 2025-04-15
+    status: VERIFIED
+    source: "https://nsearchives.nseindia.com/content/circulars/CMTR67133.pdf"
+    note: "NSE/CMTR/67133 of 13 March 2025."
+    bands: [{above: 0, tick: 0.01}, {above: 249.995, tick: 0.05}, {above: 1000, tick: 0.1}, {above: 5000, tick: 0.5}, {above: 10000, tick: 1.0}, {above: 20000, tick: 5.0}]

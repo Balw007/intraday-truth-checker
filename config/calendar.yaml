@@ -1,0 +1,51 @@
+# NSE cash market sessions, January 2022 to December 2027.
+# Built from the exchange's yearly circulars plus later amendments, then compared with the days on which 20 stocks really
+# have prices (2022-01-03 to 2026-12-24): every weekday without prices is in this list and the other way round.
+schema: 2
+exchange: NSE
+timezone: Asia/Kolkata
+covers: [2022-01-01, 2027-12-31]
+checked_on: 2026-12-27
+
+sources:
+  "2022": {id: NSE/CMTR/50560, date: "2021-12-10", url: "https://archives.nseindia.com/content/circulars/CMTR50560.pdf", status: VERIFIED}
+  "2023": {id: MSE/TRD/12713/2022, date: "2022-12-09", url: "https://www.msei.in/SX-Content/Circulars/2022/December/Circular-12713.pdf", status: SECONDARY, note: "Another exchange's list with the same dates; NSE's own circular for 2023 was not found."}
+  "2024": {id: "NSE Ref. 154/2023", date: "2023-12-12", url: "https://www.bajajbroking.in/content/dam/bfsl/bfsl-pdf/exchange-holidday/NSE_Trading_holidays_for_the_calendar_year_2024.pdf", status: VERIFIED, note: "NSE circular, copy hosted by a broker."}
+  "2025": {id: NSE/CMTR/65587, date: "2024-12-13", url: "https://nsearchives.nseindia.com/content/circulars/CMTR65587.pdf", status: VERIFIED}
+  "2026": {id: "NSE/FAOP/71777, same list as NSE/CMTR/71775", date: "2025-12-12", url: "https://nsearchives.nseindia.com/content/circulars/FAOP71777.pdf", status: VERIFIED}
+  "2027": {id: NSE/CMTR/78111, date: "2026-12-22", url: "https://nsearchives.nseindia.com/content/circulars/CMTR78111.pdf", status: VERIFIED}
+  bakri_id_2023: {id: NSE/CMTR/57285, date: "2023-06-27", url: "https://nsearchives.nseindia.com/content/circulars/CMPT57296.pdf", status: VERIFIED, note: "Holiday moved from 28 to 29 June."}
+  january_2024: {id: NSE/CMTR/60338, date: "2024-01-19", url: "https://www.business-standard.com/markets/news/equity-markets-to-have-normal-trading-session-on-sat-holiday-on-mon-124011901135_1.html", status: SECONDARY, note: "Full session on Saturday 20 January, closed on Monday 22 January."}
+  may_2024: {url: "https://www.motilaloswal.com/learning-centre/2024/5/list-of-nse-holidays-2024", status: SECONDARY, note: "20 May, general election in Mumbai."}
+  november_2024: {id: NSE/CMTR/64960, date: "2024-11-08", url: "https://nsearchives.nseindia.com/content/circulars/CMTR64960.pdf", status: VERIFIED, note: "20 November, assembly election."}
+  january_2026: {id: NSE/CMTR/72260, url: "https://nsearchives.nseindia.com/content/circulars/CMTR72260.pdf", status: VERIFIED, note: "15 January, municipal election."}
+  closing_auction: {url: "https://zerodha.com/z-connect/general/changes-to-closing-auction-session-cas", date: "2026-12-02", status: SECONDARY, note: "Quotes SEBI's circular of 15 October 2026."}
+
+holidays:
+  2022: {01-26: Republic Day, 03-01: Mahashivratri, 03-18: Holi, 04-14: Ambedkar Jayanti, 04-15: Good Friday, 05-03: Id-Ul-Fitr, 08-09: Moharram, 08-15: Independence Day, 08-31: Ganesh Chaturthi, 10-05: Dussehra, 10-24: Diwali Laxmi Pujan, 10-26: Diwali Balipratipada, 11-08: Gurunanak Jayanti}
+  2023: {01-26: Republic Day, 03-07: Holi, 03-30: Ram Navami, 04-04: Mahavir Jayanti, 04-07: Good Friday, 04-14: Ambedkar Jayanti, 05-01: Maharashtra Day, 06-29: Bakri Id, 08-15: Independence Day, 09-19: Ganesh Chaturthi, 10-02: Gandhi Jayanti, 10-24: Dussehra, 11-14: Diwali Balipratipada, 11-27: Gurunanak Jayanti, 12-25: Christmas}
+  2024: {01-22: Special holiday, 01-26: Republic Day, 03-08: Mahashivratri, 03-25: Holi, 03-29: Good Friday, 04-11: Id-Ul-Fitr, 04-17: Ram Navami, 05-01: Maharashtra Day, 05-20: General election, 06-17: Bakri Id, 07-17: Moharram, 08-15: Independence Day, 10-02: Gandhi Jayanti, 11-01: Diwali Laxmi Pujan, 11-15: Gurunanak Jayanti, 11-20: Assembly election, 12-25: Christmas}
+  2025: {02-26: Mahashivratri, 03-14: Holi, 03-31: Id-Ul-Fitr, 04-10: Mahavir Jayanti, 04-14: Ambedkar Jayanti, 04-18: Good Friday, 05-01: Maharashtra Day, 08-15: Independence Day, 08-27: Ganesh Chaturthi, 10-02: Gandhi Jayanti, 10-21: Diwali Laxmi Pujan, 10-22: Diwali Balipratipada, 11-05: Gurunanak Jayanti, 12-25: Christmas}
+  2026: {01-15: Municipal election, 01-26: Republic Day, 03-03: Holi, 03-26: Ram Navami, 03-31: Mahavir Jayanti, 04-03: Good Friday, 04-14: Ambedkar Jayanti, 05-01: Maharashtra Day, 05-28: Bakri Id, 06-26: Muharram, 09-14: Ganesh Chaturthi, 10-02: Gandhi Jayanti, 10-20: Dussehra, 11-10: Diwali Balipratipada, 11-24: Gurunanak Jayanti, 12-25: Christmas}
+  2027: {01-26: Republic Day, 03-10: Id-Ul-Fitr, 03-22: Holi, 03-26: Good Friday, 04-14: Ambedkar Jayanti, 04-15: Ram Navami, 04-19: Mahavir Jayanti, 05-17: Bakri Id, 06-16: Muharram, 10-29: Diwali Laxmi Pujan}
+
+# Sessions on days that are otherwise closed. `full` sessions are ordinary trading days. `short` ones are never traded;
+# their hours only serve to recognise the bars (read from the price files, 8 Nov 2026 also from NSE/CMTR/76941).
+special_sessions:
+  2022-10-24: {kind: short, what: Muhurat evening session, parts: [["18:15", "19:15"]]}
+  2023-11-12: {kind: short, what: Muhurat evening session, parts: [["18:15", "19:15"]]}
+  2024-01-20: {kind: full, what: Saturday session in place of Monday 22 January}
+  2024-03-02: {kind: short, what: Saturday disaster-recovery drill, parts: [["09:15", "10:00"], ["11:30", "12:30"]]}
+  2024-05-18: {kind: short, what: Saturday disaster-recovery drill, parts: [["09:15", "10:00"], ["11:30", "12:30"]]}
+  2024-11-01: {kind: short, what: Muhurat evening session, parts: [["18:00", "19:00"]]}
+  2025-02-01: {kind: full, what: Saturday session for the Union Budget}
+  2025-10-21: {kind: short, what: Muhurat session, parts: [["13:45", "14:45"]]}
+  2026-02-01: {kind: full, what: Sunday session for the Union Budget}
+  2026-11-08: {kind: short, what: Muhurat session, parts: [["14:20", "15:30"]]}
+  2027-10-29: {kind: short, what: "Muhurat session, times not announced yet"}
+
+# Continuous trading in stocks that have futures and options, which includes every stock in the Nifty 50.
+continuous_trading:
+  - {from: 2022-01-01, open: "09:15", close: "15:30"}
+  - {from: 2026-08-03, open: "09:15", close: "15:15", note: "closing auction from 15:15"}
+  - {from: 2026-12-07, open: "09:15", close: "15:30", note: "closing auction from 15:30 to 15:40"}

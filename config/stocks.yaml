@@ -1,0 +1,89 @@
+# The Nifty 50 as it was on every day since January 2022: 50 stocks in the index today and 10 that left.
+# The past test trades a stock only on days when it was in the index, so it does not profit from knowing which
+# companies became large later. One member is missing: HDFC (merged into HDFC Bank on 13 July 2023, no prices any more).
+#
+# `from` is the first trading day in the index, `to` the last. No date means: since before 2022, or still in.
+schema: 2
+status: SECONDARY            # read from the sources below, not from the exchange's own file
+as_of: 2026-12-27
+exchange: NSE
+sources:
+  - "Members and industries on 2 Oct 2026, citing NSE Indices' constituent file: https://bazaarbaazi.com/learn/nifty-50-stocks-list/"
+  - "Members on 8 Dec 2025 and changes 2023 to 2025: https://en.wikipedia.org/wiki/NIFTY_50"
+  - "31 Mar 2022, Apollo Hospitals for Indian Oil: https://www.business-standard.com/article/news-cm/apollo-hospitals-ioc-in-action-after-nifty-rejig-122022500311_1.html"
+  - "30 Sep 2022, Adani Enterprises for Shree Cement: https://www.business-standard.com/amp/article/news-cm/adani-ent-shree-cement-in-focus-after-nifty-rejig-122090200430_1.html"
+  - "30 Sep 2026, BSE for Wipro: https://upstox.com/news/market-news/stocks/bse-set-to-replace-wipro-in-nifty-50-from-september-30-key-details-you-need-to-know/article-198426/"
+  - "LTIMindtree trades as LTM since February 2026: https://www.moneyworks4me.com/company/news/index/id/803346"
+
+missing:
+  HDFC: "Member until 12 July 2023, merged into HDFC Bank, no prices available any more"
+
+stocks:
+  # banks, insurers and other finance
+  AXISBANK:   {name: Axis Bank, industry: Finance}
+  BAJFINANCE: {name: Bajaj Finance, industry: Finance}
+  BAJAJFINSV: {name: Bajaj Finserv, industry: Finance}
+  BSE:        {name: BSE, industry: Finance, from: 2026-09-30}
+  HDFCBANK:   {name: HDFC Bank, industry: Finance}
+  HDFCLIFE:   {name: HDFC Life, industry: Finance}
+  ICICIBANK:  {name: ICICI Bank, industry: Finance}
+  INDUSINDBK: {name: IndusInd Bank, industry: Finance, to: 2025-09-29}
+  JIOFIN:     {name: Jio Financial Services, industry: Finance, from: 2025-03-28}
+  KOTAKBANK:  {name: Kotak Mahindra Bank, industry: Finance}
+  SBILIFE:    {name: SBI Life, industry: Finance}
+  SBIN:       {name: State Bank of India, industry: Finance}
+  SHRIRAMFIN: {name: Shriram Finance, industry: Finance, from: 2024-03-28}
+  # information technology
+  HCLTECH:    {name: HCLTech, industry: IT}
+  INFY:       {name: Infosys, industry: IT}
+  LTM:        {name: LTM (LTIMindtree), industry: IT, from: 2023-07-13, to: 2024-09-27}
+  TCS:        {name: Tata Consultancy Services, industry: IT}
+  TECHM:      {name: Tech Mahindra, industry: IT}
+  WIPRO:      {name: Wipro, industry: IT, to: 2026-09-29}
+  # cars and motorcycles
+  BAJAJ-AUTO: {name: Bajaj Auto, industry: Autos}
+  EICHERMOT:  {name: Eicher Motors, industry: Autos}
+  HEROMOTOCO: {name: Hero MotoCorp, industry: Autos, to: 2025-09-29}
+  "M&M":      {name: Mahindra & Mahindra, industry: Autos}
+  MARUTI:     {name: Maruti Suzuki, industry: Autos}
+  TMPV:       {name: Tata Motors Passenger Vehicles, industry: Autos}
+  # health
+  APOLLOHOSP: {name: Apollo Hospitals, industry: Health, from: 2022-03-31}
+  CIPLA:      {name: Cipla, industry: Health}
+  DIVISLAB:   {name: Divi's Laboratories, industry: Health, to: 2024-09-27}
+  DRREDDY:    {name: Dr. Reddy's, industry: Health}
+  MAXHEALTH:  {name: Max Healthcare, industry: Health, from: 2025-09-30}
+  SUNPHARMA:  {name: Sun Pharma, industry: Health}
+  # oil, gas, coal and power
+  BPCL:       {name: Bharat Petroleum, industry: Energy, to: 2025-03-27}
+  COALINDIA:  {name: Coal India, industry: Energy}
+  IOC:        {name: Indian Oil, industry: Energy, to: 2022-03-30}
+  NTPC:       {name: NTPC, industry: Energy}
+  ONGC:       {name: ONGC, industry: Energy}
+  POWERGRID:  {name: Power Grid, industry: Energy}
+  RELIANCE:   {name: Reliance Industries, industry: Energy}
+  # metals, cement and chemicals
+  ADANIENT:   {name: Adani Enterprises, industry: Materials, from: 2022-09-30}
+  ASIANPAINT: {name: Asian Paints, industry: Materials}
+  GRASIM:     {name: Grasim, industry: Materials}
+  HINDALCO:   {name: Hindalco, industry: Materials}
+  JSWSTEEL:   {name: JSW Steel, industry: Materials}
+  SHREECEM:   {name: Shree Cement, industry: Materials, to: 2022-09-29}
+  TATASTEEL:  {name: Tata Steel, industry: Materials}
+  ULTRACEMCO: {name: UltraTech Cement, industry: Materials}
+  UPL:        {name: UPL, industry: Materials, to: 2024-03-27}
+  # food, household goods and shops
+  BRITANNIA:  {name: Britannia, industry: Consumer, to: 2025-03-27}
+  ETERNAL:    {name: Eternal (Zomato), industry: Consumer, from: 2025-03-28}
+  HINDUNILVR: {name: Hindustan Unilever, industry: Consumer}
+  ITC:        {name: ITC, industry: Consumer}
+  NESTLEIND:  {name: Nestlé India, industry: Consumer}
+  TATACONSUM: {name: Tata Consumer, industry: Consumer}
+  TITAN:      {name: Titan, industry: Consumer}
+  TRENT:      {name: Trent, industry: Consumer, from: 2024-09-30}
+  # construction, transport, telecom and defence
+  ADANIPORTS: {name: Adani Ports, industry: Industry}
+  BEL:        {name: Bharat Electronics, industry: Industry, from: 2024-09-30}
+  BHARTIARTL: {name: Bharti Airtel, industry: Industry}
+  INDIGO:     {name: IndiGo, industry: Industry, from: 2025-09-30}
+  LT:         {name: Larsen & Toubro, industry: Industry}

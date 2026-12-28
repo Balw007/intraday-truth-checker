@@ -1,0 +1,65 @@
+# Events that change what one share is worth, and what the price provider did with the prices before them.
+#
+# `date` is the first trading day on the new footing.
+#   split, bonus:  every old share becomes `shares` new ones
+#   demerger:      `keeps` is the part of the value that stayed in the share, by market prices on the day
+#   dividend:      `rupees` per share as traded then. Only dividends of about 2% and more matter here.
+# `provider` says how Upstox changed all EARLIER prices and volumes in its history: price = (traded - minus) x scale,
+# volume = traded x volume. Nothing listed: unchanged.
+# Found on 27 December 2026 from divisible volumes, round prices and published prices.
+schema: 1
+checked_on: 2026-12-27
+provider: upstox
+
+stocks:
+  TATASTEEL:
+    - {date: 2022-07-28, kind: split, shares: 10, provider: {scale: 0.1, volume: 10}, status: VERIFIED,
+       source: "https://archives.nseindia.com/content/circulars/FAOP53104.pdf"}
+    - {date: 2024-06-21, kind: dividend, rupees: 3.60, provider: {minus: 3.60}, status: SECONDARY,
+       source: "https://www.goodreturns.in/personal-finance/10-1-split-1-2-bonus-tatas-steel-stock-falls-on-turning-ex-dividend-for-360-payout-ahead-buy-on-dips-1353121.html"}
+  RELIANCE:
+    - {date: 2023-07-20, kind: demerger, keeps: 0.9079, provider: {scale: 0.9532}, status: SECONDARY, what: "Jio Financial Services. 2,580 after against 2,841.85 before. The provider used the split for income tax instead.",
+       source: "https://www.businesstoday.in/markets/company-stock/story/ril-share-price-settles-at-rs-2580-in-special-pre-open-session-jio-financial-at-rs-26185-390530-2023-07-20"}
+    - {date: 2024-10-28, kind: bonus, shares: 2, provider: {scale: 0.5, volume: 2}, status: SECONDARY,
+       source: "https://www.businesstoday.in/markets/stocks/story/ril-bonus-shares-reliance-fixes-monday-october-28-as-record-date-for-issue-450406-2024-10-16"}
+  POWERGRID:
+    - {date: 2023-08-08, kind: dividend, rupees: 4.75, provider: {minus: 4.75}, status: SECONDARY,
+       source: "https://www.goodreturns.in/personal-finance/investment/rs-4-75-share-dividend-psu-power-sector-stock-sets-record-date-q4-fy23-net-profit-up-4-1290639.html"}
+    - {date: 2023-09-12, kind: bonus, shares: 1.3333333333333333, provider: {scale: 0.75, volume: 1.3333333333333333}, status: VERIFIED, what: "1 new share for every 3",
+       source: "https://archives.nseindia.com/content/circulars/FAOP58347.pdf"}
+  ONGC:
+    - {date: 2023-11-21, kind: dividend, rupees: 5.75, provider: {minus: 5.75}, status: VERIFIED,
+       source: "https://nsearchives.nseindia.com/content/circulars/FAOP59443.pdf"}
+  ITC:
+    - {date: 2025-01-06, kind: demerger, keeps: 0.9452, provider: {}, status: SECONDARY, what: "ITC Hotels. 455.60 after against 482 before. Provider left history alone.",
+       source: "https://businesstoday.in/markets/company-stock/story/itc-falls-6-as-stock-trades-ex-demerger-itc-hotels-update-more-459662-2025-01-06"}
+  BAJFINANCE:
+    - {date: 2025-06-16, kind: split, shares: 10, provider: {scale: 0.1, volume: 10}, status: SECONDARY, what: "split 1:2 and bonus 4:1 on the same day",
+       source: "https://www.goodreturns.in/news/4-1-bonus-1-2-split-once-rs-9-300-bajaj-finance-stock-now-below-rs-920-outlook-for-this-nbfc-1436883.html"}
+  HDFCBANK:
+    - {date: 2025-08-26, kind: bonus, shares: 2, provider: {scale: 0.5, volume: 2}, status: SECONDARY,
+       source: "https://www.businesstoday.in/markets/stocks/story/hdfc-bank-share-price-plunges-50-as-stock-turns-ex-bonus-heres-why-491044-2025-08-26"}
+  HINDUNILVR:
+    - {date: 2025-12-05, kind: demerger, keeps: 0.9845, provider: {}, status: SECONDARY, what: "Kwality Wall's. 2,424 after against 2,462.15 before. Provider left history alone.",
+       source: "https://www.businesstoday.in/markets/stocks/story/hul-kwality-walls-demerger-stock-signals-mild-weakness-check-value-of-ice-cream-biz-505173-2025-12-05"}
+  KOTAKBANK:
+    - {date: 2026-01-14, kind: split, shares: 5, provider: {scale: 0.2, volume: 5}, status: VERIFIED,
+       source: "https://nsearchives.nseindia.com/content/circulars/FAOP72303.pdf"}
+  # No change of scale found in the files of these stocks for January 2022 to December 2026.
+  ASIANPAINT: []
+  AXISBANK: []
+  BHARTIARTL: []
+  ICICIBANK: []
+  INFY: []
+  LT: []
+  MARUTI: []
+  NTPC: []
+  SBIN: []
+  SUNPHARMA: []
+  TCS: []
+
+# Overnight moves far from the other stocks that were real news, looked up one by one (rule B6 of the data checks).
+explained_moves:
+  INFY: [2023-04-17, 2023-07-21]   # results, https://telanganatoday.com and https://businesstoday.in of those days
+  ITC: [2024-03-13]                # British American Tobacco sold 3.5%, https://www.businesstoday.in of that day
+  KOTAKBANK: [2024-04-25]          # central bank stopped new online customers, https://www.brecorder.com/news/amp/40300239

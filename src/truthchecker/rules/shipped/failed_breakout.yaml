@@ -1,0 +1,29 @@
+schema: 1
+id: failed_breakout
+version: 1
+title: Failed breakout
+family: failed_breakout
+kind: mean reversion
+about: >
+  A stock leaves the range of its first 15 minutes and closes back inside it within half an hour: trade the way back. The stop
+  lies at the furthest price of the failed move. One of the seven rules of the first bot.
+params:
+  reward: {value: 1, min: 0.25, max: 10, about: "target as a multiple of the opening range"}
+  wait: {value: 6, min: 1, max: 30, about: "bars in which the price must come back"}
+let:
+  top: opening_high(3)
+  bottom: opening_low(3)
+  height: top - bottom
+  out: close > top or close < bottom
+  since: bars_since_first(out)
+  went_up: at_first(close, out) > at_first(top, out)
+  back: since >= 1 and since <= wait and close > bottom and close < top
+entry:
+  from: "09:40"
+  until: "14:30"
+  long: back and not went_up
+  short: back and went_up
+exit:
+  long: {stop: "lowest_since_first(low, out)"}
+  short: {stop: "highest_since_first(high, out)"}
+  target_distance: reward * height

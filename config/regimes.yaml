@@ -1,0 +1,29 @@
+# Kinds of days. Every value is known before the first possible trade of the day: it uses earlier sessions, or the first price of
+# the day. Fixed on 27 December 2026, before any rule was run on real prices. The market is the average of all shares in the data.
+#
+# Looking at a rule by kind of day is searching: whoever then keeps only the good days has tried as many rules as there are kinds.
+# So every kind that is shown goes on record as one more try.
+version: 1
+fixed_on: 2026-12-27
+
+volatility:            # average daily range (high to low) of the last sessions, compared with the sessions of the past year
+  sessions: 20
+  compared_with: 250
+  low_below: 0.3333    # share of the past year that was calmer
+  high_above: 0.6667
+trend:                 # how straight the market went: distance covered / sum of daily steps, both over the last sessions
+  sessions: 20
+  straight_above: 0.35
+trading:               # rupees traded in the last sessions, compared with the median of the sessions before
+  sessions: 5
+  compared_with: 60
+  more_above: 1.15
+  less_below: 0.87
+gap:                   # first price of the day against the last of the day before, average of all shares, in percent
+  large_above: 0.4
+breadth:               # share of the stocks whose last price is above their average of the last sessions
+  sessions: 50
+  strong_above: 0.65
+  weak_below: 0.35
+unusual:               # the day before had a range this many times the usual one of the last 20 sessions
+  times: 1.8

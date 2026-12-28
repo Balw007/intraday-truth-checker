@@ -1,0 +1,30 @@
+# What price an order really gets: half-spread from 60 sessions times one curve (docs/methods.md, docs/limits.md). MEASURED = from the 20 price files. ASSUMED = nobody has measured it yet.
+schema: 1
+fixed_on: 2026-12-27
+window_sessions: 60            # measurements use the sessions before the day only
+least_sessions: 20             # with fewer there is no trade
+time_curve:                    # MEASURED, median of 20 stocks 2022-2025: half-spread by time of day compared with the day's average
+  "09:15": 1.68
+  "09:30": 1.31
+  "09:45": 1.13
+  "10:15": 1.00
+  "11:15": 0.92
+  "13:00": 0.93
+  "14:30": 0.97
+  "15:00": 1.20
+wild_constant: 0.80            # MEASURED: half-spread = constant + slope x (last bar's range / its usual range), up to the cap
+wild_slope: 0.20
+wild_cap: 8
+floor_ticks: 0.5               # never less than half a price step
+market_factor: 1.5             # MEASURED out of sample: covers the 95th percentile of what the estimate misses
+stop_factor: 4.0               # MEASURED: above the 95th percentile of a single jump
+stop_share_to_extreme: 0.10    # ASSUMED: a stop also loses a tenth of the way from its price to the bar's extreme
+impact: 1.0                    # ASSUMED: daily volatility x root of (order / daily turnover)
+delay_seconds: 60              # MEASURED on the live loop: time from the end of the signal bar to the order
+delay_share: 0.5               # ASSUMED: part of the usual move in that time that goes against the order. Not used where the
+                               # price a minute later is known from one-minute history.
+target_through_bps: 2.0        # ASSUMED: the price must trade this far beyond a target, or one tick, whichever is more
+most_of_bar: 0.01              # ASSUMED: an order takes at most this part of the usual turnover of its bar
+band: 0.09                     # no new entry when the price has moved this much since the day before; the exchange stops at 10%
+lone_times: 8                  # a print this many times the usual range of a bar beyond its open and close fills no target. Such
+lone_least_pct: 0.6            # prints are often wrong, and a resting order would rarely have been served there. 72 of 1.5 million bars.

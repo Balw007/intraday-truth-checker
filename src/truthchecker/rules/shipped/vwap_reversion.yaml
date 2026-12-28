@@ -1,0 +1,26 @@
+schema: 1
+id: vwap_reversion
+version: 1
+title: Return to the day's average
+family: vwap_reversion
+kind: mean reversion
+about: >
+  A stock is far away from the day's average price, measured by its own recent swings, and turns: trade back towards the average.
+  The target is the average itself, the stop lies as far on the other side.
+params:
+  far: {value: 2.5, min: 1, max: 6, try: [2, 2.5, 3], about: "distance from the average in standard deviations"}
+  bars: {value: 24, min: 10, max: 60, try: [12, 24], about: "bars over which the swings are measured"}
+let:
+  gap: close - vwap
+  swing: stdev(gap, bars)
+  stretched: abs(prev(gap, 1)) > far * prev(swing, 1)
+entry:
+  from: "10:30"
+  until: "14:00"
+  long: stretched and gap < 0 and close > prev(high, 1)
+  short: stretched and gap > 0 and close < prev(low, 1)
+exit:
+  long: {target: vwap}
+  short: {target: vwap}
+  stop_distance: abs(gap)
+  hold: 24

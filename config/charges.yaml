@@ -1,0 +1,107 @@
+# Charges on an INTRADAY round trip in NSE shares, as parts of the traded value. Brokerage is in brokerage.yaml.
+#
+# status: VERIFIED   read on an exchange or regulator page or circular
+#         SECONDARY  read on a broker's or news page that quotes the rule, or inferred between two official readings
+# Any other word is refused when the file is read. The entry with the latest `from` on or before the trade date applies.
+# `check_by`: after this day the rate counts as unchecked, and no rule can earn the top verdict until somebody has looked again.
+# Compiled on 27 December 2026.
+schema: 2
+checked_on: 2026-12-27
+
+rates:
+  # Securities transaction tax, on the sale.
+  stt_sell:
+    - from: 2022-01-01
+      value: "0.00025"
+      status: VERIFIED
+      check_by: 2027-03-31
+      source: "https://archives.nseindia.com/content/circulars/FATAX56235.pdf"
+      note: "NSE/FATAX/56235 shows 0.025% as the rate up to 31 Mar 2023. It is older than this table: a broker article of June 2013 has the same figure."
+    - from: 2023-04-01
+      value: "0.00025"
+      status: VERIFIED
+      check_by: 2027-03-31
+      source: "https://archives.nseindia.com/content/circulars/FATAX56235.pdf"
+      note: "NSE/FATAX/56235, 1 Apr 2023: unchanged by the Finance Act 2023."
+    - from: 2026-04-01
+      value: "0.00025"
+      status: VERIFIED
+      check_by: 2027-03-31
+      source: "https://nsearchives.nseindia.com/content/circulars/FATAX73524.pdf"
+      note: "NSE/FATAX/73524, 31 Mar 2026: unchanged; only futures and options went up. No later change known; check again after the February 2027 Budget."
+  # Exchange charge including the investor protection fund, on both sides. Until 30 September 2024 the rate fell with the
+  # member's turnover; clients were charged the first slab.
+  txn_nse:
+    - from: 2022-01-01
+      value: "0.000034501"
+      status: VERIFIED
+      check_by: 2027-06-30
+      source: "https://nsearchives.nseindia.com/content/circulars/FA46730.pdf"
+      note: "Rs 345 + 0.01 per crore. NSE/FA/46730, in force since 1 Jan 2021."
+    - from: 2023-04-01
+      value: "0.0000335"
+      status: VERIFIED
+      check_by: 2027-06-30
+      source: "https://nsearchives.nseindia.com/content/circulars/FA56129.pdf"
+      note: "Rs 325 + 10 per crore. NSE/FA/56129, 24 Mar 2023."
+    - from: 2024-04-01
+      value: "0.0000332"
+      status: VERIFIED
+      check_by: 2027-06-30
+      source: "https://nsearchives.nseindia.com/content/circulars/FA61137.pdf"
+      note: "Rs 322 + 10 per crore. NSE/FA/61137, 14 Mar 2024."
+    - from: 2024-10-01
+      value: "0.0000307"
+      status: VERIFIED
+      check_by: 2027-06-30
+      source: "https://nsearchives.nseindia.com/content/circulars/FA64232.pdf"
+      note: "Rs 297 + 10 per crore, one rate for all members. NSE/FA/64232, 27 Sep 2024."
+    - from: 2026-03-01
+      value: "0.0000307"
+      status: VERIFIED
+      check_by: 2027-06-30
+      source: "https://nsearchives.nseindia.com/content/circulars/FA73061.pdf"
+      note: "Rs 306.99 + 0.01 per crore. NSE/FA/73061, 27 Feb 2026. No later change found up to 26 Dec 2026."
+  # Regulator's fee, on both sides.
+  sebi:
+    - from: 2022-01-01
+      value: "0.000001"
+      status: SECONDARY
+      check_by: 2027-03-31
+      source: "https://www.sebi.gov.in/sebi_data/meetingfiles/jul-2020/1594293677017_1.pdf"
+      note: "Rs 10 per crore, inferred: SEBI had Rs 10 before June 2020 and half of it from June 2020 to March 2021; NSE shows Rs 10 in 2026. No page read states the rate for 2022 to 2025."
+    - from: 2026-04-17
+      value: "0.000001"
+      status: VERIFIED
+      check_by: 2027-03-31
+      source: "https://www.nseindia.in/static/invest/first-time-investor-sebi-turnover-fees-stt-other-levies"
+      note: "Rs 10 per crore. Date = last update of the NSE page, not the start of the rate."
+  # Stamp duty, on the purchase.
+  stamp_buy:
+    - from: 2022-01-01
+      value: "0.00003"
+      status: VERIFIED
+      check_by: 2027-06-30
+      source: "https://www.nseindia.in/static/invest/first-time-investor-sebi-turnover-fees-stt-other-levies"
+      note: "0.003%, non-delivery, in force since 1 Jul 2020. Broker pages (Zerodha, Upstox, Dhan, Angel One, Groww) list it under intraday."
+  # Goods and services tax on brokerage, exchange charge and, since July 2022, the regulator's fee. Not on tax and stamp duty.
+  gst:
+    - from: 2022-01-01
+      value: "0.18"
+      status: SECONDARY
+      check_by: 2027-06-30
+      source: "https://zerodha.com/charges/"
+      note: "18% on broker services is on the NSE levies page (undated). The base is from broker pages and fits section 15(2) of the CGST Act."
+  # 1 if the regulator's fee is part of what GST is charged on.
+  gst_on_sebi_fee:
+    - from: 2022-01-01
+      value: "0"
+      status: SECONDARY
+      check_by: 2027-06-30
+      source: "https://support.zerodha.com/category/account-opening/charges-at-zerodha/statutory-and-exchange/articles/gst-on-sebi-charges"
+    - from: 2022-07-18
+      value: "1"
+      status: SECONDARY
+      check_by: 2027-06-30
+      source: "https://www.sebi.gov.in/legal/circulars/jul-2022/levy-of-goods-and-services-tax-gst-on-the-fees-payable-to-sebi_60880.html"
+      note: "SEBI/HO/GSD/TAD/CIR/P/2022/0097. Rate and start date from Zerodha's page."

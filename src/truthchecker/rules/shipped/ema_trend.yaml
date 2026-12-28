@@ -1,0 +1,25 @@
+schema: 1
+id: ema_trend
+version: 1
+title: Trend with two averages
+family: ema_trend
+kind: trend following
+about: >
+  Buy when the fast average crosses above the slow one while the price is above the day's average price and the slow average
+  rises; the mirror image for short trades. Leave when the averages cross back.
+params:
+  fast: {value: 9, min: 3, max: 30, try: [9, 15], about: "bars of the fast average"}
+  slow: {value: 21, min: 10, max: 100, try: [21, 50], about: "bars of the slow average"}
+  risk: {value: 2, min: 0.5, max: 6, try: [2, 3], about: "distance of the stop in average bar ranges"}
+let:
+  quick: long_ema(close, fast)
+  calm: long_ema(close, slow)
+entry:
+  from: "09:45"
+  until: "14:00"
+  long: crosses_above(quick, calm) and close > vwap and calm > prev(calm, 3)
+  short: crosses_below(quick, calm) and close < vwap and calm < prev(calm, 3)
+exit:
+  long: {when: quick < calm}
+  short: {when: quick > calm}
+  stop_distance: risk * true_range(20)

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:">
+<title>{{title}}</title>
+<style>{{css}}</style>
+</head>
+<body class="report">
+<main id="main"><p class="quiet">Report of the Intraday Truth Checker, saved on {{date}}. It works without the internet and sends nothing anywhere.</p><article id="page"></article></main>
+<script type="application/json" id="data">{{data}}</script>
+<script>{{charts}}</script>
+<script>{{tests}}</script>
+<script>document.getElementById("page").append(...Show.test(JSON.parse(document.getElementById("data").textContent), false).flat(9).filter((x) => x !== null && x !== undefined && x !== false));</script>
+</body>
+</html>
