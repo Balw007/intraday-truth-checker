@@ -94,6 +94,8 @@ class Follower(threading.Thread):
                     status="trying again in a minute", problems=["Something unexpected happened. It is in logs/truthchecker.log."]
                 )
                 self._stop_now.wait(AGAIN)
+        if days is not None:
+            days.chain.close()  # Windows does not delete or replace a file that is open
 
     def _round(self, days: Days) -> None:
         """One day, or the wait for the next one."""
