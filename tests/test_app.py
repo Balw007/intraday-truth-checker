@@ -187,9 +187,11 @@ def test_another_folder_is_no_fresh_start(config: Path, tmp_path: Path, monkeypa
     new.chain.close()
 
     play = Workspace(Place(folders[2], practice=True))
-    assert play.registry().others() == [] and len(list((tmp_path / "copies" / "TruthChecker").glob("*.json"))) == 4
+    book = play.registry()
+    assert book.others() == [] and len(list((tmp_path / "copies" / "TruthChecker").glob("*.json"))) == 4
+    book.chain.close()
     shutil.rmtree(play.place.records)
-    play.registry()  # practice can be thrown away at any time
+    play.registry().chain.close()  # practice can be thrown away at any time
 
 
 def test_a_new_record_knows_what_was_seen_before(ws: Workspace):

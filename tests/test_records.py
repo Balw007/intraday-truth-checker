@@ -16,7 +16,7 @@ import pytest
 
 from truthchecker.core.errors import RegistryBroken, TruthError
 from truthchecker.records.chain import Chain, copy_for, read_copy
-from truthchecker.records.files import FileBusy, WriterLock, patiently, write_folder, write_whole
+from truthchecker.records.files import FileBusy, WriterLock, patiently, read_bytes, write_folder, write_whole
 
 
 def make(tmp_path: Path, n: int = 5) -> Chain:
@@ -351,7 +351,7 @@ def test_threads_never_mix_their_files(tmp_path: Path):
     def write(k: int) -> None:
         for _ in range(60):
             write_whole(p, str(k).encode() * 20_000)
-            b = p.read_bytes()
+            b = read_bytes(p)
             if len(b) != 20_000 or len(set(b)) != 1:
                 wrong.append(k)
 
